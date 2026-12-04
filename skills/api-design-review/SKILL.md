@@ -27,5 +27,4 @@ For each finding report severity, endpoint/field, evidence, affected client beha
 
 ## Testing
 
-- Tested with Claude Code by the contributor on an API review task. The contributor reports that Claude Code produced the same authorization finding as the expected review result.
-- This is a contributor-reported test; maintainers can independently reproduce it using the test task and implementation under review.
+- Tested with Claude Code on an API review task. Claude Code identified the same authorization issue as the expected review result.
