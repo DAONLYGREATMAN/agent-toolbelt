@@ -66,6 +66,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`dependency-upgrade`](skills/dependency-upgrade/SKILL.md) | Upgrade a project's dependency (or all outdated ones) safely by reading changelogs, bumping in small batches, and verifying with tests. |
 | [`explain-codebase`](skills/explain-codebase/SKILL.md) | Build a quick, accurate mental map of an unfamiliar repository (purpose, structure, entry points, data flow, how to run and test). |
 | [`api-design-review`](skills/api-design-review/SKILL.md) | Review REST or GraphQL API changes for compatibility, security boundaries and client usability. |
+| [`error-handling-review`](skills/error-handling-review/SKILL.md) | Review failure paths, swallowed errors, retries, timeouts and cleanup behavior. |
 | [`pr-description`](skills/pr-description/SKILL.md) | Generate a pull request title and description from the branch's commits and diff. |
 | [`safe-refactor`](skills/safe-refactor/SKILL.md) | Restructure code without changing behavior, in small verified steps. |
 | [`security-check`](skills/security-check/SKILL.md) | Audit code or a diff for common security vulnerabilities (injection, authz gaps, secrets, unsafe deserialization, SSRF, path traversal) and report exploitable issues with fixes. |
