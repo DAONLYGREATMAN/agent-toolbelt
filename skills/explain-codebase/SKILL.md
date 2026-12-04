@@ -1,0 +1,32 @@
+---
+name: explain-codebase
+description: Build a quick, accurate mental map of an unfamiliar repository (purpose, structure, entry points, data flow, how to run and test). Use when starting work in a new repo or when asked "how does this project work".
+---
+
+# Explain codebase
+
+## Steps
+
+1. Read the README, `CONTRIBUTING`, and manifest files (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Makefile`, `docker-compose.yml`) for purpose, language, scripts and dependencies.
+2. List the top two directory levels. Identify source, tests, config, docs, build output.
+3. Locate entry points: `main`, CLI definitions, server bootstrap, route tables, exported package index.
+4. Follow ONE representative request/command from entry to output and note each layer touched. This beats skimming everything.
+5. Find the key abstractions: central types, interfaces, config objects. Note where state lives (DB, cache, files).
+6. Find how it is built, run and tested; try running the test command to confirm it works.
+7. Note conventions: formatting, error handling style, naming, logging.
+
+## Output
+
+```
+Purpose: ...
+Stack: ...
+Layout: dir -> responsibility
+Entry points: ...
+Request/data flow: step 1 -> step 2 -> ...
+Key abstractions: ...
+Run / test: <commands, verified or not>
+Gotchas: ...
+Where to start for <the user's task>: ...
+```
+
+State clearly what you verified by running or reading versus inferred.

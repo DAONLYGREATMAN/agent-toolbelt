@@ -1,0 +1,47 @@
+---
+description: "Review a diff or set of changed files for correctness, risk and maintainability, and report findings ranked by severity. Use when the user asks for a code review, to 'look over' changes, or before merging."
+globs:
+alwaysApply: false
+---
+
+# Code review
+
+Review the change like a careful senior colleague: find real problems, skip noise.
+
+## Steps
+
+1. Establish scope. Run `git diff` (or `git diff main...HEAD`) and list the files changed. If there is no diff, ask which files to review.
+2. Understand intent first. Read the commit messages / PR description and state in one sentence what the change is supposed to do. If you can't tell, say so.
+3. Read each changed file in context, not just the hunks. Open callers and callees of changed functions when behavior could shift.
+4. Check, in this order:
+   - **Correctness**: logic errors, off-by-one, wrong conditions, unhandled null/empty/error cases, race conditions.
+   - **Security**: untrusted input, injection, secrets, authz checks (see the `security-check` skill if present).
+   - **Tests**: is new behavior covered? Would the tests fail if the code were wrong?
+   - **Design**: does it fit existing patterns? Needless abstraction, duplicated logic, leaky interfaces.
+   - **Readability**: naming, dead code, misleading comments.
+5. Do not flag pure style that a formatter or linter already enforces.
+
+## Output format
+
+```
+## Summary
+<one or two sentences: what the change does and your overall verdict>
+
+## Blocking
+- path/file.ext:LINE: <problem> -> <concrete suggested fix>
+
+## Should fix
+- ...
+
+## Nits
+- ...
+
+## Questions
+- ...
+```
+
+Rules:
+- Every finding cites a file and line and says why it matters.
+- Prefer a suggested fix over a vague complaint.
+- If you find nothing blocking, say so plainly. Don't invent issues to look thorough.
+- Mention what is done well when it is genuinely notable (one line).

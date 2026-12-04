@@ -1,0 +1,23 @@
+name: Bug in a skill or script
+description: A skill gives bad guidance, or a script/CI check misbehaves
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill or script?
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent / tool
+      options: [Claude Code, Cursor, Codex, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true

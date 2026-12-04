@@ -1,0 +1,28 @@
+name: Propose a new skill
+description: Suggest a skill, rule or prompt that should be in the collection
+labels: ["new skill"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name (kebab-case)
+      placeholder: api-design-review
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: What job does it do, and when should an agent use it?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Rough outline of the steps
+      description: A bullet list is fine. You can open a PR with the full skill instead.
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to write this skill myself
