@@ -23,8 +23,3 @@ description: Review REST or GraphQL API changes for consistency, compatibility, 
 ## Output
 
 For each finding report severity, endpoint/field, evidence, affected client behavior and a concrete fix. End with **Verdict: approve / approve with follow-ups / changes requested**, plus tests run and unverified areas. If no issues are found, say so and state the compatibility checks performed.
-
-
-## Testing
-
-- Tested with Claude Code on an API review task. Claude Code identified the same authorization issue as the expected review result.
